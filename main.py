@@ -499,13 +499,14 @@ def main(page: ft.Page):
                         controls=[
                             ft.Button(
                                 content="Объяснить с ИИ",
-                                on_click=lambda e, p=prompt, s=subject: page.run_task(
-                                    ask_ai(p, s)
-                                ),
+                               on_click=lambda e, p=prompt, s=subject: page.run_task(
+                ask_ai, p, s
+),
+
                             ),
                             ft.OutlinedButton(
                                 content="Копировать",
-                                on_click=lambda e, p=prompt: page.run_task(copy_text(p)),
+                                on_click=lambda e, p=prompt: page.run_task(copy_text, p),
                             ),
                         ],
                     ),
@@ -581,7 +582,8 @@ def main(page: ft.Page):
                             ft.Button(
                                 content="Объяснить с ИИ",
                                 on_click=lambda e, p=prompt, s=subject: page.run_task(
-                                    ask_ai(p, s)
+                                ask_ai, p, s
+                                  ),
                                 ),
                             ),
                         ],
@@ -731,12 +733,12 @@ def main(page: ft.Page):
                         controls=[
                             ft.IconButton(
                                 icon=ft.Icons.CHEVRON_LEFT,
-                                on_click=lambda e: page.run_task(shift_week(-7)),
+                                on_click=lambda e: page.run_task(shift_week, -7),
                             ),
                             month_label,
                             ft.IconButton(
                                 icon=ft.Icons.CHEVRON_RIGHT,
-                                on_click=lambda e: page.run_task(shift_week(7)),
+                                on_click=lambda e: page.run_task(shift_week, 7),
                             ),
                         ],
                     ),
@@ -797,7 +799,7 @@ def main(page: ft.Page):
                 ft.IconButton(
                     icon=ft.Icons.REFRESH,
                     tooltip="Обновить данные",
-                    on_click=lambda e: page.run_task(login()),
+                    on_click=lambda e: page.run_task(login),
                 ),
             ],
         ),
@@ -821,7 +823,7 @@ def main(page: ft.Page):
     )
     render_week()
     render_lessons()
-    page.run_task(load_saved_settings())
+    page.run_task(load_saved_settings)
 
 
 if __name__ == "__main__":
