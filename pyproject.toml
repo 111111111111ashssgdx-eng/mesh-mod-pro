@@ -1,0 +1,13 @@
+[project]
+name = "mesh-mod-pro"
+version = "1.0.0"
+description = "МЭШ Expressive"
+requires-python = ">=3.10"
+dependencies = [
+    "flet",
+    "httpx"
+]
+
+[tool.flet]
+org = "com.mesh.expressive"
+product = "МЭШ Expressive"
