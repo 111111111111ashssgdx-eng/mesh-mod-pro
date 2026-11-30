@@ -18,10 +18,12 @@ GEMINI_URL = (
 # only "https://mos.ru" followed by IDs, which is not a valid API URL.
 # Set these environment variables to the real endpoints used by your MЭШ
 # integration. Each URL may contain the placeholders shown below.
-MESH_PROFILE_URL = os.getenv("MESH_PROFILE_URL", "").strip()
-MESH_SCHEDULE_URL = os.getenv("MESH_SCHEDULE_URL", "").strip()
-MESH_HOMEWORK_URL = os.getenv("MESH_HOMEWORK_URL", "").strip()
-MESH_MARKS_URL = os.getenv("MESH_MARKS_URL", "").strip()
+BASE = "https://school." + "mos.ru/api/family/web/v1"
+
+MESH_PROFILE_URL = BASE + "/profile"
+MESH_SCHEDULE_URL = BASE + "/schedule?student_id={student_id}&date={date}"
+MESH_HOMEWORK_URL = BASE + "/homeworks?student_id={student_id}&from={from_date}&to={to_date}"
+MESH_MARKS_URL = BASE + "/subject_marks?student_id={student_id}"
 
 SUB_MAP = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 MONTHS_RU = [
