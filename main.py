@@ -585,7 +585,6 @@ def main(page: ft.Page):
                                 ask_ai, p, s
                                   ),
                                 ),
-                            ),
                         ],
                     ),
                 )
